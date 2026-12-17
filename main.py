@@ -89,8 +89,12 @@ def main():
         written = handle.read()
     if written != data:
         fail("output does not match the bundled entry.png")
+    written_dims = jpeg_dimensions(written)
+    if written_dims != (EXPECTED_WIDTH, EXPECTED_HEIGHT):
+        fail("written output failed its dimension check")
 
-    print(f"Wrote {output_path} ({len(data)} bytes, 1024x1024 JPEG, verified identical)")
+    print(f"Wrote {output_path} ({len(data)} bytes, "
+          f"{written_dims[0]}x{written_dims[1]} JPEG, verified identical)")
 
 
 if __name__ == "__main__":
